@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja" th:fragment="layout(content)">
+
+<head>
+	<meta charset="UTF-8">
+	<title th:text="${pageTitle} ?: 'Project Kanban & Risk'">Project Kanban & Risk</title>
+	<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+	<header class="header">
+		<h1>案件カンバン &amp; リスク管理</h1>
+		<nav>
+			<a th:href="@{/projects}">案件一覧</a>
+		</nav>
+	</header>
+
+	<main class="content">
+
+		<div th:insert="${content}"></div>
+	</main>
+
+	<footer class="footer">
+		<small>&copy; Kanban Risk Sample</small>
+	</footer>
+	<script th:src="@{/js/board.js}"></script>
+</body>
+
+</html>

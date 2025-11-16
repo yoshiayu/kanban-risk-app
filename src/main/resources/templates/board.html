@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja" th:replace="~{layout :: layout(~{::content})}">
+
+<body>
+	<div th:fragment="content">
+
+		<h2 th:text="${project.name} + ' - カンバンボード'">プロジェクト名 - カンバンボード</h2>
+		<p th:text="'クライアント: ' + ${project.clientName}">クライアント: 株式会社サンプル</p>
+
+		<div class="board-container">
+			<!-- TODO カラム -->
+			<div class="board-column">
+				<h3>TODO</h3>
+				<div class="board-column-inner" data-status="TODO" th:attr="data-project-id=${project.id}">
+					<div class="task-card"
+						th:each="task : ${tasksByStatus[T(com.example.kanban_risk_app.entity.TaskStatus).TODO]}"
+						th:attr="data-task-id=${task.id}">
+						<h4 th:text="${task.title}">タスクタイトル</h4>
+						<p th:text="${task.description}">説明</p>
+						<p>
+							期限:
+							<span th:text="${task.dueDate}">2025-01-01</span>
+						</p>
+						<p>
+							担当:
+							<span th:text="${task.assignee != null ? task.assignee.name : '未割当'}">担当者</span>
+						</p>
+					</div>
+				</div>
+			</div>
+
+			<!-- IN_PROGRESS カラム -->
+			<div class="board-column">
+				<h3>進行中</h3>
+				<div class="board-column-inner" data-status="IN_PROGRESS" th:attr="data-project-id=${project.id}">
+					<div class="task-card"
+						th:each="task : ${tasksByStatus[T(com.example.kanban_risk_app.entity.TaskStatus).IN_PROGRESS]}"
+						th:attr="data-task-id=${task.id}">
+						<h4 th:text="${task.title}">タスクタイトル</h4>
+						<p th:text="${task.description}">説明</p>
+						<p>
+							期限:
+							<span th:text="${task.dueDate}">2025-01-01</span>
+						</p>
+						<p>
+							担当:
+							<span th:text="${task.assignee != null ? task.assignee.name : '未割当'}">担当者</span>
+						</p>
+					</div>
+				</div>
+			</div>
+
+			<!-- DONE カラム -->
+			<div class="board-column">
+				<h3>完了</h3>
+				<div class="board-column-inner" data-status="DONE" th:attr="data-project-id=${project.id}">
+					<div class="task-card"
+						th:each="task : ${tasksByStatus[T(com.example.kanban_risk_app.entity.TaskStatus).DONE]}"
+						th:attr="data-task-id=${task.id}">
+						<h4 th:text="${task.title}">タスクタイトル</h4>
+						<p th:text="${task.description}">説明</p>
+						<p>
+							期限:
+							<span th:text="${task.dueDate}">2025-01-01</span>
+						</p>
+						<p>
+							担当:
+							<span th:text="${task.assignee != null ? task.assignee.name : '未割当'}">担当者</span>
+						</p>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<p>
+			<a th:href="@{/projects}">← プロジェクト一覧に戻る</a>
+		</p>
+
+		<script th:src="@{/js/board.js}"></script>
+	</div>
+</body>
+
+</html>

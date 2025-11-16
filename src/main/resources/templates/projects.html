@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja" th:replace="~{layout :: layout(~{::content})}">
+
+<body>
+	<div th:fragment="content">
+		<h2>案件一覧</h2>
+
+		<table>
+			<thead>
+				<tr>
+					<th>ID</th>
+					<th>案件名</th>
+					<th>クライアント</th>
+					<th>説明</th>
+					<th>操作</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr th:each="p : ${projects}">
+					<td th:text="${p.id}">1</td>
+					<td th:text="${p.name}">A社 システム刷新</td>
+					<td th:text="${p.clientName}">A社</td>
+					<td th:text="${p.description}">説明</td>
+					<td>
+						<a th:href="@{|/board?projectId=${p.id}|}">ボード</a> |
+						<a th:href="@{|/risks?projectId=${p.id}|}">リスク</a>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+
+		<h3>案件登録</h3>
+		<form th:action="@{/projects}" th:object="${project}" method="post" class="form-vertical">
+			<label>案件名:
+				<input type="text" th:field="*{name}" required>
+			</label>
+			<label>クライアント:
+				<input type="text" th:field="*{clientName}">
+			</label>
+			<label>説明:
+				<textarea th:field="*{description}" rows="3"></textarea>
+			</label>
+			<button type="submit" class="btn">登録</button>
+		</form>
+	</div>
+</body>
+
+</html>
